@@ -6,6 +6,28 @@ A project from the Amazon ML Challenge 2026: link noisy business records across 
 
 The public repository preserves the experimental source and aggregate evidence. It also includes a dependency-free evaluation library and synthetic demo so the metric and matching decisions can be explored immediately.
 
+## Use the evaluation toolkit
+
+The reusable `er_lab` toolkit is independent of the archived challenge models.
+It is intended for developers comparing record-linkage decisions on their own
+labelled datasets. It supports strict TSV validation, singleton-aware F0.5,
+candidate-recall and oracle metrics, deterministic matching, and development
+threshold comparison.
+
+From a local clone, run this fully synthetic example on Python 3.12+:
+
+```bash
+python -m pip install -e .
+er-lab sweep --truth examples/threshold-sweep/truth.tsv --scores examples/threshold-sweep/scores.tsv --thresholds 0.5 0.7 0.9
+```
+
+The example compares three thresholds and selects 0.7 on these toy labels;
+it does not establish real-world performance. Read the [threshold comparison guide](docs/threshold-sweep.md) for the TSV format, JSON output and evaluation
+limitations.
+
+For changes to the public toolkit, see the [changelog](CHANGELOG.md),
+[contribution guide](CONTRIBUTING.md) and [project roadmap](docs/roadmap.md).
+
 ## At a glance
 
 | Measurement | Result | Evidence and scope |

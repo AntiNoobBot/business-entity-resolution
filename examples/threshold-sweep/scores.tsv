@@ -1,0 +1,5 @@
+source1_entity_id	target_entity_id	score
+S1-a	S2-x	0.92
+S1-b	S2-x	0.80
+S1-b	S3-y	0.88
+S1-c	S3-z	0.55

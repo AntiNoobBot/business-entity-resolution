@@ -17,6 +17,11 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
+[project.urls]
+Homepage = "https://github.com/AntiNoobBot/business-entity-resolution"
+Documentation = "https://github.com/AntiNoobBot/business-entity-resolution/blob/main/README.md"
+Issues = "https://github.com/AntiNoobBot/business-entity-resolution/issues"
+
 [project.scripts]
 er-lab = "er_lab.__main__:main"
 
