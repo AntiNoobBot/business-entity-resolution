@@ -5,6 +5,7 @@ from pathlib import Path
 from .demo import demo
 from .io import read_pair_lists, write_pair_lists
 from .metrics import evaluate
+from .sweep import read_scored_pairs, sweep_thresholds
 
 
 def main():
@@ -16,6 +17,12 @@ def main():
     score.add_argument("--truth", type=Path, required=True)
     score.add_argument("--predictions", type=Path, required=True)
     score.add_argument("--candidates", type=Path)
+    sweep = commands.add_parser("sweep", help="Compare thresholds on labelled development scored pairs")
+    sweep.add_argument("--truth", type=Path, required=True)
+    sweep.add_argument("--scores", type=Path, required=True)
+    sweep.add_argument("--thresholds", type=float, nargs="+", required=True)
+    sweep.add_argument("--allow-shared-targets", action="store_true",
+                       help="Disable one-owner conflict resolution")
     args = parser.parse_args()
     try:
         if args.command == "demo":
@@ -25,6 +32,11 @@ def main():
                 write_pair_lists(args.output / "truth.tsv", truth)
                 write_pair_lists(args.output / "matching_results.tsv", predictions)
                 write_pair_lists(args.output / "candidate_pairs.tsv", candidates, candidates=True)
+        elif args.command == "sweep":
+            metrics = sweep_thresholds(
+                read_pair_lists(args.truth), read_scored_pairs(args.scores),
+                args.thresholds, one_owner=not args.allow_shared_targets,
+            )
         else:
             truth = read_pair_lists(args.truth)
             predictions = read_pair_lists(args.predictions)
